@@ -1,0 +1,50 @@
+// CBC Thermal AIDL Interface
+aidl_interface {
+    name: "vendor.intel.hardware.cbc.thermal",
+    vendor: true,
+    srcs: [
+        "aidl/vendor/intel/hardware/cbc/thermal/*.aidl",
+    ],
+    local_include_dir: "aidl",
+    unstable: true,
+    backend: {
+        cpp: {
+            enabled: true,
+        },
+        java: {
+            enabled: false,
+        },
+        ndk: {
+            enabled: true,
+        },
+    },
+}
+
+// CBC Thermal Service
+cc_binary {
+    name: "vendor.intel.hardware.cbc.thermal-service",
+    vendor: true,
+    relative_install_path: "hw",
+    init_rc: ["cbc_thermal_service.rc"],
+    vintf_fragments: ["cbc_thermal_service.xml"],
+    srcs: [
+        "service/main.cpp",
+        "service/CbcThermalService.cpp",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "liblog",
+        "libutils",
+        "vendor.intel.hardware.cbc.thermal-ndk",
+    ],
+}
+
+// CBC thermal configuration for thermal daemon
+prebuilt_etc {
+    name: "cbc_thermal.xml",
+    vendor: true,
+    src: "thermal-conf.xml",
+    sub_dir: "thermal",
+    filename: "thermal-conf-cbc.xml",
+}

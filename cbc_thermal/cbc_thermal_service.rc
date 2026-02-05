@@ -1,0 +1,8 @@
+service vendor.intel.hardware.cbc.thermal-service /vendor/bin/hw/vendor.intel.hardware.cbc.thermal-service
+    class hal
+    user system
+    group system
+    disabled
+
+on boot
+    start vendor.intel.hardware.cbc.thermal-service
