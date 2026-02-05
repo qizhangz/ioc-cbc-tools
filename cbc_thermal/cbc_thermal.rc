@@ -1,0 +1,11 @@
+service cbc_thermal /vendor/bin/cbc_thermal
+    class hal
+    user system
+    group system
+    capabilities DAC_OVERRIDE SYS_ADMIN
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    mkdir /data/vendor/cbc_thermal 0755 system system
+    start cbc_thermal

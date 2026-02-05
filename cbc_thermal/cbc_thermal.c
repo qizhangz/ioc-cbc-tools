@@ -56,7 +56,7 @@
 #define pr_dump(...) do{}while(0)
 #endif
 
-#define TH_IO_DIR "/run/cbc_thermal"
+#define TH_IO_DIR "/data/vendor/cbc_thermal"
 #define TH_IOBUF_MAX 64
 
 #define IO_FOREACH(_i, _io) for (_i = 0, _io = &io_inits[0]; _i < IO_INITS_NUM; _i++, _io++)
